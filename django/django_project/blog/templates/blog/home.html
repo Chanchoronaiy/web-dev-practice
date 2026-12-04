@@ -1,0 +1,12 @@
+
+{%extends "blog/base.html"%}
+{%block content%}
+
+  {% for post in posts %}
+    <h1> {{ post.title }} </h1> {# To display a value, use double curly braces. #}
+    <p>By {{post.author}} on {{ post.date_posted}}</p>
+    <p> {{ post.content }}</p>
+  <!-- !!!must say where each loop or each IF ends -->
+  {% endfor %}  
+  
+{% endblock content%}

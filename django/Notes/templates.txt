@@ -1,0 +1,27 @@
+to use templates, we need to create templates directory within out blog app directory
+wihtin that templ directory, another direoty called blog (django convention) and that is where template.html file will live
+
+Everytiem create a new app blog-> apps.pr --> copy the class name --> setting.py inside django_project
+--> put inside 'INSTALLED APPS' the direcotry e.x blog.apps.BlogConfig for the first app
+its to render that everytime we go to home page
+
+returns render() template and not to the HttpResponse ( CHECK BLOG --> VIEWS.PY, we return render() and not HttpResponse)
+
+there are a lot of repeated code in home.html and about.html, if need to change one thing, we wil need to chnage both
+^^ use TEMPLATE INHERITANCE    base.html    
+^^ {% block content %} {% end block %}
+
+then in the repeating htmls, use   at the top
+{%extends "blog/base.html"%}
+{%block content%}
+  TAB EVERYTHING
+{% endblock content%}
+
+-----
+GO TO BOOTSTRAP INTRODUCtioN   FOR STARTERTEMPLATE
+
+files like css and js needs ot be in a STATIC direcotry--> look at satic, it lives in the root of our blog app
+DONT FORGET TP CREATE SAME SUBDIRECTORY W SAME NAME, then create css file and stuff
+--- TO INCLUDE CSS IN BASE TEMPLTE,  {% load static %}  at the TOP of base.html
+
+Paused at 39:15 in Corey Schafer’s Django Part 3 — Templates. Resume here next time.

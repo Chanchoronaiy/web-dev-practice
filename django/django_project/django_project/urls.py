@@ -21,5 +21,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", include("blog.urls")), # ^ when we go to the blog/ URL, it will include the urls.py from the blog app
+    path("", include("blog.urls")), # ^ "blog /"when we go to the blog/ URL, it will include the urls.py from the blog app
+    # "" = default (landing page) which matches the root URL, so when we go to the root URL, it will include the urls.py from the blog app
 ]
