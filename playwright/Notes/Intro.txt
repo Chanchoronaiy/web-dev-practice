@@ -1,0 +1,55 @@
+installing
+pnpm create playwright . --quiet --lang js --browser chromium
+pnpm exec playwright test --list
+
+
+playwrite config - place whee things are configurable, 
+u can test mobile and broswrs (commented)
+
+in Testing , clikc the arow or the green circle beside each testing line
+Tick Show Browser
+when testing, the chromium window will pop up.
+  Show trace viewer-  will trace along with the code and action
+    !! CAN inspect in trace viewer and change the code to see real time changes
+
+  Reveal Test output- see what si oging on at each time and what happened
+
+  Pick Locator - Click an element in the browser Playwright opened, and its locator should appear in terminal.
+                 Press Enter to copy, tick Copy on pick to copy it auto when you click
+  
+  Record New - create a new file for us, iomport and test name and put the link that we want to test
+              then abck on the web page, we can click assert (eye icon) and lick on the tab/area and assert then click again to see if soemthing is visible,
+                  then playwrite will automatically write down the test cases
+  Record at cursor - use cursor to click
+--------------------- await = “wait for this step to finish before moving to the next line.
+Playwright basics
+Example methods:
+getByRole() finds something on the page by what it is, like a button or a link. page.getByRole('button', { name: 'Log in' }) finds the button labelled Log in.
+toHaveTitle() checks the browser tab’s title. await expect(page).toHaveTitle(/Playwright/) checks that the title contains Playwright.
+
+1. Locators — find something on the page  noun
+
+- page.getByRole('button', { name: 'Log in' }) finds the button labelled Log in. A role describes what an element does, like button, link, or heading.
+- page.getByLabel('Email') finds the input labelled Email.
+- page.getByPlaceholder('Email') finds the input with Email as its placeholder.
+- page.getByText('Welcome back') finds an element containing that text.
+- page.getByTestId('todo-item') finds an element with data-testid="todo-item" in the HTML.
+
+2. Actions — do something in the browser
+
+- await page.goto(url) opens a web page.
+- await button.click() clicks a button you’ve found.
+- await email.fill('naiy@example.com') replaces the text in an input.
+- await input.press('Enter') presses Enter in an input.
+- await checkbox.check() ticks a checkbox.
+
+3. Assertions — check what happened
+
+- await expect(page).toHaveTitle(/Playwright/) checks that the browser tab’s title contains Playwright.
+- await expect(page).toHaveURL(/dashboard/) checks that the current URL contains dashboard.
+- await expect(todo).toBeVisible() checks that the item is visible.
+- await expect(message).toHaveText('Saved') checks that the element’s text is Saved.
+- await expect(checkbox).toBeChecked() checks that the checkbox is ticked.
+
+Example
+getByRole() finds the Log in button, click() clicks it, and toHaveURL() checks that the browser reached the dashboard.

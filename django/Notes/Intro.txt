@@ -1,0 +1,23 @@
+Django is a framework for building the server side of a website in Python
+Django can check who’s signed in, look up their projects in the database, and send the data back.
+
+ pip install Django 
+ python -m django --version
+ django-admin    shows subcommand chose ==>
+ start project   creates new django project that has complete structure with different files
+ django-admin startproject django_project    django_project is the name or project
+ python manage.py runserver  !!
+ 
+
+ 127.0.0.1:8000  8000 port tells your browser which server on your computer to talk to
+ 127.0.0.1  aka local host
+
+ One project - two folders the same name because they serve different purposes
+ DJANGO/
+└── django_project/       ← outer folder: run commands 
+    ├── manage.py
+    └── django_project/   ← inner: settings.py configures Django. urls.py tells django where to send incoming requests
+        ├── settings.py   has secret key, database settings, e.t.c
+        └── urls.py       'urlpatterns' for admin
+        __init__ tells python that this is a python package
+        wsgi    how python web application and web SERVER communicate

@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+db.sqlite3*
+.pytest_cache/
+playwright-report/
+test-results/

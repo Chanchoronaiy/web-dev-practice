@@ -1,0 +1,48 @@
+Components - reusable peice of code that can be used to build elements on a page - used to build UI
+            - can take in PROPS and hold their own STATE 
+              - state:data that a compoenent manahes internally.(ex. form input, detched dats, UI-related data like if a mofal is open/close)
+              - useState hook - react hook that returns array with 2 elements 1. crurrent state value 2. function to update that update.
+              - global state: the app as a whole, not a single compenent
+
+Hooks - function that enable ufnctional components to use state and other features WITHOUT CLASS
+      - ex, useSTATE, useEffect...
+
+HSX - Havascript Syntax extension - output returned 
+    - dynamic 
+
+DIFFERENT TYPES OF APPLICATION using react
+Single Page App - load single html file and js loads the UI incluing routes. 
+                - allows page to be interactive  ISSUE- intial page load time -> use Server-side Rendered
+Server-Side Rendered - initial page loads on a derer instead. Server sends fully rendered page to client. Can fetch data and load
+                - DOWNSIDE - need a Server
+Static SIte Generation - server generated a bunch of html at built time.
+
+App.jsx is the main component
+rafce - react arrow fucntion dompnent + export
+rafc - eoprt at the top
+rfc = regulat function
+
+jsx elemenets must not be side by side
+ex. return has two JSX elements side by side, <div> and <h1>. React needs a single outer element. Wrap them in <> and </> like this:
+  const App = () => {
+    return (
+      <>
+        <div>App</div>
+        <h1 className="text-3xl font-bold text-blue-600">Hello</h1>
+      </>
+    )
+  }
+
+  export default App
+
+to run server (only do only once), run
+  pnpm dev
+then check its port
+
+in jsx, you can only use className
+
+!! TAKE map = go through names, do smth w each anme, collects what you return into a NEW ARRAY.
+names.map((name, index) => (
+  <li key={name}>{index + 1}. {name}</li>
+))
+==> 1. Alex, 2. Sam, and 3. Jamie. We add 1 because the positions in the array are 0, 1, and 2.
