@@ -21,3 +21,18 @@ Django can check who’s signed in, look up their projects in the database, and 
         └── urls.py       'urlpatterns' for admin
         __init__ tells python that this is a python package
         wsgi    how python web application and web SERVER communicate
+
+----------website
+a website can take multple 
+blog section can be an app, login can be an app, and u can reuse it for another wbesite
+
+python manage.py startapp blog  - create an app called blog, and that directory has it sown structure
+
+START AT PORJECT's URL -> go to tht url's app -> app's url -> view
+/blog/about/, the flow is:
+Project’s urls.py matches blog/ → blog app’s urls.py matches about/ → views.about returns the page.
+
+# views.py where you put the functions that handle requests and send responses back
+- urls.py decides which view runs when someone visits /blog/.
+- views.py contains home(request), which sends back the Blog Home heading.
+So the flow is browser visits /blog/ → urls.py points to home → home returns the response.

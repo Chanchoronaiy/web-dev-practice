@@ -1,0 +1,36 @@
+DJANGO DEBUGGING
+Set breakpoint
+
+FIRST BREAKPOINT → HOME PAGE
+1. blog/views.py → home() → set breakpoint at line 37 just before return, so debugging site will still be loading.
+2. Run and Debug → Python Debugger: Django → Start.
+3. Open http://127.0.0.1:8002/ → back to VS Code when it pauses.
+4. Variables → Locals → context → posts → first item → title → Blog Post 1.
+5. Continue (F5) → !browser finishes loading → same title on the page.
+
+Step Over (F10) → run the current line, then pause at the next one.
+
+CHECK launch.json for comments
+----
+Step Into
+ENTER A FUNCTION that is CALLED by the CURRENT LINE
+ +
+Step Over
+Finished a current function and returns to its caller
+
+1. line 28 page_posts = get_posts() inside function home
+2. Start Python Debugge, vscode should pause before that
+3. Click Step Into. !!! should land on return posts inside get_posts(). Step Into follows the function call , then the browser will load (but still loading)
+4. Step Out. finishes get_posts() and brings u back to home(), ! the func that called it.
+Click Continue so the browser finishes loading.
+----
+Step Over
+execute current line and pause in the next line
+1. !!! Refresh the blog again to HIT the SAME breakpoint.
+2. Step Over. get_posts() still runs, but you STAY in home() and land on context = ...
+3. !!! Look under Variables → Locals → page_posts. Will see the 2 posts. click Continue.
+Hover over the toolbar icons to find their names. 
+
+Into opens the function, 
+Over runs it and stays where you are,
+ Out finishes the function you’re inside and returns to its caller.

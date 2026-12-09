@@ -3,10 +3,23 @@
 {%block content%}
 
   {% for post in posts %}
-    <h1> {{ post.title }} </h1> {# To display a value, use double curly braces. #}
+    <!-- <h1> {{ post.title }} </h1> {# To display a value, use double curly braces. #} 
     <p>By {{post.author}} on {{ post.date_posted}}</p>
-    <p> {{ post.content }}</p>
+    <p> {{ post.content }}</p>-->
+
+    <!-- ^ instead of just each post was just a heading and two paragraphs, CSS can now style each post as one card -->
+    <article class="media content-section">
+      <div class="media-body">
+        <div class="article-metadata">
+          <a class="mr-2" href="#">{{ post.author }}</a>
+          <small class="text-muted">{{ post.date_posted }}</small>
+        </div>
+        <h2><a class="article-title" href="#">{{ post.title }}</a></h2>
+        <p class="article-content">{{ post.content }}</p>
+      </div>
+    </article>
+
   <!-- !!!must say where each loop or each IF ends -->
   {% endfor %}  
-  
+
 {% endblock content%}

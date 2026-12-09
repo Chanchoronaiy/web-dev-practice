@@ -24,4 +24,9 @@ files like css and js needs ot be in a STATIC direcotry--> look at satic, it liv
 DONT FORGET TP CREATE SAME SUBDIRECTORY W SAME NAME, then create css file and stuff
 --- TO INCLUDE CSS IN BASE TEMPLTE,  {% load static %}  at the TOP of base.html
 
-Paused at 39:15 in Corey Schafer’s Django Part 3 — Templates. Resume here next time.
+IF when you change things in on eplace, then you have to chnage things in multiple locations, 
+^ !! USE DJANGO URL TAG {% url 'xyz-abc' %}- in order to get he ABSOLUTE PATH to get to a given url pattern [ex. nav url in base.html]
+from    <a class="nav-item nav-link" href="/">Home</a>  <!--instead of href="/", use django url tag -->   then itll get connected to blog-? url.py
+to
+<a class="nav-item nav-link" href=" {% url 'blog-home' %} ">Home</a>  <!--instead of href="/", use django url tag -->
+    <!-- blog-home is the name given to our url pattern  -->

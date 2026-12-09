@@ -9,24 +9,29 @@ posts = [
         'author': 'CoreyMS',
         'title': 'Blog Post 1',
         'content': 'First post content',
-        'date_posted': 'Augest 27, 2018'
+        'date_posted': 'August 27, 2018'
     },
 
     {
         'author': 'Jane Doe',
         'title': 'Blog Post 2',
         'content': 'Second post content',
-        'date_posted': 'Augest 28, 2018'
+        'date_posted': 'August 28, 2018'
     },
 ]
 
+def get_posts():
+    return posts
+
 
 def home(request):
-    context = { ## a dictionary called context holds a key name called posts that holds dictionary posts 
-               ## that is ACCESSIBLE in our template, thats why we cna loop over it
-        'posts': posts
+    page_posts = get_posts() 
+    context = { ## a dictionary called context holds a key name called posts that holds dictionary posts
+        ## that is ACCESSIBLE in our template, thats why we cna loop over it
+        "posts": page_posts
     }
-    return render(request, 'blog/home.html', context) # still return http response in the background
+    
+    return render(request, "blog/home.html", context) # still return http response in the background
 
 def about (request):
     return render(request, 'blog/about.html', {'title': 'About'})
