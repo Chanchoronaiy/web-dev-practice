@@ -1,0 +1,22 @@
+django database debugging
+
+run checked in a disposable copy using sqlite and python's debugger
+follow the same steps in vscode after your first database post shows on home
+
+1. inspect a post before render
+   blog/views.py -> home() -> breakpoint on return render(...)
+   refresh home -> debug console -> context["posts"][0].title
+   continue -> check the same title is on the page
+   !! use .title once posts are model objects rather than dictionaries
+
+2. step into, out and over
+   breakpoint on page_posts = get_posts() -> refresh home -> step into
+   follow get_posts() to the query -> step out -> back to home()
+   refresh again -> step over the same call -> inspect page_posts[0].title
+   !! step over still runs the helper and leaves you in its caller
+
+3. trace a missing post
+   in a practice copy -> change the context key from "posts" to "postz"
+   refresh home -> pause before render -> inspect list(context.keys())
+   template still loops over posts -> fix the key and refresh
+   !! missing posts on the page can come from a mismatched key even when the query returned a row
